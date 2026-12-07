@@ -4,8 +4,7 @@ Aplicación web en español con FastAPI, autenticación, PostgreSQL y un asisten
 
 ## Puesta en marcha
 
-1. Define `GEMINI_API_KEY` en el entorno o en un archivo `.env` local (no lo subas al repositorio).
-2. Desde la raíz del proyecto:
+1. Desde la raíz del proyecto:
 
    ```sh
    docker compose up --build
