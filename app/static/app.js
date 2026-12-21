@@ -231,6 +231,22 @@ function renderBadges(badges) {
   });
 }
 
+function showAppScreen(screenId) {
+  const isRestScreen = screenId === "rest-screen";
+  byId("rest-screen").classList.toggle("hidden", !isRestScreen);
+  byId("gamification-screen").classList.toggle("hidden", isRestScreen);
+
+  const restButton = byId("rest-nav-button");
+  const gamificationButton = byId("gamification-nav-button");
+  if (isRestScreen) {
+    restButton.setAttribute("aria-current", "page");
+    gamificationButton.removeAttribute("aria-current");
+  } else {
+    restButton.removeAttribute("aria-current");
+    gamificationButton.setAttribute("aria-current", "page");
+  }
+}
+
 async function loadProgress() {
   const response = await apiFetch("/api/v1/progress");
   const data = await response.json();
@@ -249,6 +265,7 @@ function showApplication(email) {
   byId("app-section").classList.remove("hidden");
   byId("user-info").classList.remove("hidden");
   byId("user-email-display").textContent = email || "";
+  showAppScreen("rest-screen");
   const today = new Date();
   byId("log-date").value = [
     today.getFullYear(),
@@ -260,6 +277,8 @@ function showApplication(email) {
 
 byId("tab-login").addEventListener("click", () => setAuthMode("login"));
 byId("tab-register").addEventListener("click", () => setAuthMode("register"));
+byId("rest-nav-button").addEventListener("click", () => showAppScreen("rest-screen"));
+byId("gamification-nav-button").addEventListener("click", () => showAppScreen("gamification-screen"));
 byId("previous-page").addEventListener("click", () => {
   currentPage = Math.max(0, currentPage - 1);
   renderQuestions();

@@ -3,10 +3,11 @@ import re
 import time
 import uuid
 import logging
-import importlib
 import unicodedata
+from app.services.bedrock import BedrockModel
 from app.services.pdf_parser import PDFParserService
 from app.services.rag import SleepGuideRetriever
+from app.services.vector_rag import PgVectorSleepGuideRetriever
 from app.services.observability import log_event, record_chat_event
 
 
@@ -19,23 +20,33 @@ logger = logging.getLogger("asistente_sueno")
 class AIAssistantService:
     def __init__(self):
         indexing_started = time.perf_counter()
-        api_key = os.getenv("GEMINI_API_KEY")
-        if api_key:
-            genai = importlib.import_module("google.generativeai")
-            genai.configure(api_key=api_key)
-            self.model = genai.GenerativeModel(
-                os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-            )
-        else:
-            self.model = None
         pdf_path = os.getenv("SLEEP_GUIDE_PDF", "app/data/documento_sueno.pdf")
         parser = PDFParserService(pdf_path=pdf_path)
-        self.retriever = SleepGuideRetriever(
-            parser.extract_pages(),
-            top_k=int(os.getenv("RAG_TOP_K", "2")),
-        )
+        pages = parser.extract_pages()
+        top_k = int(os.getenv("RAG_TOP_K", "2"))
+        backend = os.getenv("RAG_BACKEND", "pgvector").lower()
+        if backend == "pgvector":
+            self.model = BedrockModel(
+                generation_model=os.getenv(
+                    "BEDROCK_GENERATION_MODEL", "amazon.nova-micro-v1:0"
+                ),
+                embedding_model=os.getenv(
+                    "BEDROCK_EMBEDDING_MODEL", "amazon.titan-embed-text-v2:0"
+                ),
+                aws_region=os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION"),
+            )
+            self.retriever = PgVectorSleepGuideRetriever(
+                pages,
+                embedder=self.model,
+                top_k=top_k,
+            )
+        elif backend == "tfidf":
+            self.model = None
+            self.retriever = SleepGuideRetriever(pages, top_k=top_k)
+        else:
+            raise ValueError(f"RAG_BACKEND no soportado: {backend}")
         self.confidence_threshold = float(
-            os.getenv("RAG_CONFIDENCE_THRESHOLD", "0.10")
+            os.getenv("RAG_CONFIDENCE_THRESHOLD", "0.55")
         )
         if not 0 <= self.confidence_threshold <= 1:
             raise ValueError("RAG_CONFIDENCE_THRESHOLD debe estar entre 0 y 1")
@@ -132,9 +143,11 @@ class AIAssistantService:
                 "rag_generation_unavailable",
                 trace_id=trace_id,
                 conversation_id=conversation_id,
-                reason="gemini_api_key_missing",
+                reason="bedrock_not_configured_for_backend",
             )
-            raise AIGenerationError("GEMINI_API_KEY no está configurada")
+            raise AIGenerationError(
+                "La generación con Amazon Bedrock requiere RAG_BACKEND=pgvector"
+            )
 
         context = "\n\n".join(
             f"[Página {chunk.page}] {chunk.text}" for chunk in retrieved
@@ -158,7 +171,7 @@ class AIAssistantService:
             response = self.model.generate_content(prompt)
             answer = response.text
             if not answer:
-                raise ValueError("Gemini devolvió una respuesta vacía")
+                raise ValueError("Amazon Bedrock devolvió una respuesta vacía")
         except Exception as error:
             generation_ms = (time.perf_counter() - generation_started) * 1000
             timings = {
@@ -174,7 +187,7 @@ class AIAssistantService:
                 error=True,
             )
             logger.error(
-                "Fallo al generar respuesta de Gemini (trace_id=%s, tipo=%s)",
+                "Fallo al generar respuesta de Bedrock (trace_id=%s, tipo=%s)",
                 trace_id,
                 type(error).__name__,
             )

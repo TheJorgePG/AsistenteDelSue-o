@@ -44,90 +44,89 @@
     </section>
 
     <section id="app-section" class="app-shell hidden">
-      <section class="progress-dashboard" aria-labelledby="progress-title">
-        <div class="dashboard-title">
-          <div>
-            <p class="eyebrow">TU ESPACIO PERSONAL</p>
-            <h2 id="progress-title">Tu descanso, paso a paso</h2>
+      <nav class="app-navigation" aria-label="Secciones personales">
+        <button id="rest-nav-button" class="app-nav-button" type="button" aria-current="page">Mi descanso</button>
+        <button id="gamification-nav-button" class="app-nav-button" type="button">Gamificación</button>
+      </nav>
+
+      <section id="rest-screen" class="app-screen">
+        <section class="progress-dashboard" aria-labelledby="progress-title">
+          <div class="dashboard-title">
+            <div>
+              <p class="eyebrow">TU ESPACIO PERSONAL</p>
+              <h2 id="progress-title">Tu descanso, paso a paso</h2>
+            </div>
+            <button id="download-report" class="button button-outline" type="button">Descargar informe PDF <span aria-hidden="true">↓</span></button>
           </div>
-          <button id="download-report" class="button button-outline" type="button">Descargar informe PDF <span aria-hidden="true">↓</span></button>
-        </div>
 
-        <div class="dashboard-forms">
-          <form id="profile-form" class="panel form-panel">
-            <div class="section-title">
-              <div><p class="eyebrow">PERFIL</p><h3>Tu objetivo de descanso</h3></div>
-            </div>
-            <label for="profile-name">Nombre para mostrar</label>
-            <input id="profile-name" type="text" maxlength="60" placeholder="¿Cómo te llamamos?" required>
-            <label for="profile-age">Rango de edad</label>
-            <select id="profile-age" required>
-              <option value="">Selecciona un rango</option>
-              <option value="18-25">18–25 años</option>
-              <option value="26-64">26–64 años</option>
-              <option value="65+">65 años o más</option>
-            </select>
-            <div class="form-pair">
-              <div>
-                <label for="profile-goal">Objetivo por noche</label>
-                <div class="input-suffix"><input id="profile-goal" type="number" min="4" max="12" step="0.5" value="8" required><span>horas</span></div>
+          <div class="dashboard-forms">
+            <form id="profile-form" class="panel form-panel">
+              <div class="section-title">
+                <div><p class="eyebrow">PERFIL</p><h3>Tu objetivo de descanso</h3></div>
               </div>
-              <div>
-                <label for="profile-timezone">Zona horaria</label>
-                <select id="profile-timezone" required>
-                  <option value="">Selecciona una zona</option>
-                  <option value="Europe/Madrid">Europa — Madrid</option>
-                  <option value="America/Mexico_City">América — Ciudad de México</option>
-                  <option value="America/Bogota">América — Bogotá</option>
-                  <option value="America/Argentina/Buenos_Aires">América — Buenos Aires</option>
-                  <option value="UTC">UTC</option>
-                </select>
+              <label for="profile-name">Nombre para mostrar</label>
+              <input id="profile-name" type="text" maxlength="60" placeholder="¿Cómo te llamamos?" required>
+              <label for="profile-age">Rango de edad</label>
+              <select id="profile-age" required>
+                <option value="">Selecciona un rango</option>
+                <option value="18-25">18–25 años</option>
+                <option value="26-64">26–64 años</option>
+                <option value="65+">65 años o más</option>
+              </select>
+              <div class="form-pair">
+                <div>
+                  <label for="profile-goal">Objetivo por noche</label>
+                  <div class="input-suffix"><input id="profile-goal" type="number" min="4" max="12" step="0.5" value="8" required><span>horas</span></div>
+                </div>
+                <div>
+                  <label for="profile-timezone">Zona horaria</label>
+                  <select id="profile-timezone" required>
+                    <option value="">Selecciona una zona</option>
+                    <option value="Europe/Madrid">Europa — Madrid</option>
+                    <option value="America/Mexico_City">América — Ciudad de México</option>
+                    <option value="America/Bogota">América — Bogotá</option>
+                    <option value="America/Argentina/Buenos_Aires">América — Buenos Aires</option>
+                    <option value="UTC">UTC</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            <button class="button button-primary full-width" type="submit">Guardar perfil</button>
-            <p id="profile-status" class="form-status" role="status"></p>
-          </form>
+              <button class="button button-primary full-width" type="submit">Guardar perfil</button>
+              <p id="profile-status" class="form-status" role="status"></p>
+            </form>
 
-          <form id="sleep-log-form" class="panel form-panel">
-            <div class="section-title">
-              <div><p class="eyebrow">REGISTRO DIARIO</p><h3>Añade una noche</h3></div>
-              <span class="points-hint">+10 puntos</span>
-            </div>
-            <p class="muted">Los puntos se conceden por registrar el hábito, no por dormir más o menos.</p>
-            <label for="log-date">Fecha de la noche</label>
-            <input id="log-date" type="date" required>
-            <div class="form-pair">
-              <div>
-                <label for="log-hours">Horas dormidas</label>
-                <div class="input-suffix"><input id="log-hours" type="number" min="0.1" max="24" step="0.1" placeholder="7.5" required><span>h</span></div>
+            <form id="sleep-log-form" class="panel form-panel">
+              <div class="section-title">
+                <div><p class="eyebrow">REGISTRO DIARIO</p><h3>Añade una noche</h3></div>
+                <span class="points-hint">+10 puntos</span>
               </div>
-              <div>
-                <label for="log-quality">Calidad percibida</label>
-                <select id="log-quality" required>
-                  <option value="">Elige 1–10</option>
-                  <option value="1">1 — Muy baja</option>
-                  <option value="2">2</option><option value="3">3</option>
-                  <option value="4">4</option><option value="5">5</option>
-                  <option value="6">6</option><option value="7">7</option>
-                  <option value="8">8</option><option value="9">9</option>
-                  <option value="10">10 — Muy buena</option>
-                </select>
+              <p class="muted">Los puntos se conceden por registrar el hábito, no por dormir más o menos.</p>
+              <label for="log-date">Fecha de la noche</label>
+              <input id="log-date" type="date" required>
+              <div class="form-pair">
+                <div>
+                  <label for="log-hours">Horas dormidas</label>
+                  <div class="input-suffix"><input id="log-hours" type="number" min="0.1" max="24" step="0.1" placeholder="7.5" required><span>h</span></div>
+                </div>
+                <div>
+                  <label for="log-quality">Calidad percibida</label>
+                  <select id="log-quality" required>
+                    <option value="">Elige 1–10</option>
+                    <option value="1">1 — Muy baja</option>
+                    <option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5</option>
+                    <option value="6">6</option><option value="7">7</option>
+                    <option value="8">8</option><option value="9">9</option>
+                    <option value="10">10 — Muy buena</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            <label for="log-awakenings">Despertares durante la noche</label>
-            <input id="log-awakenings" type="number" min="0" max="30" step="1" value="0" required>
-            <button class="button button-primary full-width" type="submit">Guardar noche</button>
-            <p id="log-status" class="form-status" role="status"></p>
-          </form>
-        </div>
+              <label for="log-awakenings">Despertares durante la noche</label>
+              <input id="log-awakenings" type="number" min="0" max="30" step="1" value="0" required>
+              <button class="button button-primary full-width" type="submit">Guardar noche</button>
+              <p id="log-status" class="form-status" role="status"></p>
+            </form>
+          </div>
 
-        <div class="progress-overview">
-          <div class="stat-card panel"><span class="stat-label">Puntos</span><strong id="points-total">0</strong><span class="stat-note">10 por noche registrada</span></div>
-          <div class="stat-card panel"><span class="stat-label">Racha actual</span><strong><span id="streak-total">0</span><small id="streak-unit"> días</small></strong><span class="stat-note">Noches seguidas registradas</span></div>
-          <div class="stat-card panel"><span class="stat-label">Noches registradas</span><strong id="nights-total">0</strong><span class="stat-note">Tu historial personal</span></div>
-        </div>
-
-        <div class="dashboard-lower">
           <section class="panel chart-panel" aria-labelledby="chart-title">
             <div class="section-title">
               <div><p class="eyebrow">ÚLTIMAS NOCHES</p><h3 id="chart-title">Evolución del descanso</h3></div>
@@ -137,51 +136,68 @@
             <div id="sleep-chart" class="sleep-chart"></div>
             <p class="chart-caption">La línea punteada marca tu objetivo. El gráfico registra datos personales, no es una evaluación médica.</p>
           </section>
-          <section class="panel badges-panel" aria-labelledby="badges-title">
-            <div class="section-title">
-              <div><p class="eyebrow">HITOS</p><h3 id="badges-title">Tus insignias</h3></div>
+        </section>
+
+        <section class="workspace">
+          <aside class="guide-panel panel">
+            <p class="eyebrow">GUÍA RÁPIDA</p>
+            <h2>¿Por dónde empezamos?</h2>
+            <p class="muted">Elige una pregunta o escribe la tuya. Las respuestas se apoyan en la guía del sueño.</p>
+            <div id="question-list" class="question-list" aria-live="polite"></div>
+            <div class="pagination">
+              <button id="previous-page" class="page-button" type="button" aria-label="Preguntas anteriores">←</button>
+              <span id="page-label"></span>
+              <button id="next-page" class="page-button" type="button" aria-label="Más preguntas">→</button>
             </div>
-            <p class="muted">Pequeños reconocimientos por mantener el hábito de registrar.</p>
-            <div id="badge-list" class="badge-list"></div>
+            <p class="fine-print">La información es orientativa y no sustituye la valoración de un profesional sanitario.</p>
+          </aside>
+
+          <section class="chat panel" aria-label="Conversación">
+            <div class="chat-heading">
+              <div>
+                <p class="eyebrow">TU ASISTENTE</p>
+                <h2>Hablemos de tu descanso</h2>
+              </div>
+              <span class="status"><span class="status-dot"></span> Basado en la guía</span>
+            </div>
+            <div id="chat-container" class="messages" aria-live="polite">
+              <article class="message assistant-message">
+                <span class="avatar" aria-hidden="true">S</span>
+                <div class="message-content">
+                  <p>Hola. Puedo ayudarte con recomendaciones sobre duración, hábitos y calidad del sueño. ¿Qué te gustaría saber?</p>
+                </div>
+              </article>
+            </div>
+            <form id="chat-form" class="composer">
+              <label class="sr-only" for="user-input">Tu pregunta</label>
+              <input id="user-input" type="text" maxlength="1000" placeholder="Escribe una pregunta sobre tu descanso..." required>
+              <button id="send-button" class="button button-primary" type="submit">Enviar <span aria-hidden="true">↗</span></button>
+            </form>
           </section>
-        </div>
+        </section>
       </section>
 
-      <section class="workspace">
-        <aside class="guide-panel panel">
-          <p class="eyebrow">GUÍA RÁPIDA</p>
-          <h2>¿Por dónde empezamos?</h2>
-          <p class="muted">Elige una pregunta o escribe la tuya. Las respuestas se apoyan en la guía del sueño.</p>
-          <div id="question-list" class="question-list" aria-live="polite"></div>
-          <div class="pagination">
-            <button id="previous-page" class="page-button" type="button" aria-label="Preguntas anteriores">←</button>
-            <span id="page-label"></span>
-            <button id="next-page" class="page-button" type="button" aria-label="Más preguntas">→</button>
+      <section id="gamification-screen" class="progress-dashboard app-screen hidden" aria-labelledby="gamification-title">
+        <div class="dashboard-title">
+          <div>
+            <p class="eyebrow">HÁBITOS Y LOGROS</p>
+            <h2 id="gamification-title">Tu recorrido</h2>
           </div>
-          <p class="fine-print">La información es orientativa y no sustituye la valoración de un profesional sanitario.</p>
-        </aside>
+        </div>
+        <p class="muted gamification-intro">Aquí puedes consultar tus puntos, rachas e insignias por mantener el hábito de registrar tus noches.</p>
 
-        <section class="chat panel" aria-label="Conversación">
-          <div class="chat-heading">
-            <div>
-              <p class="eyebrow">TU ASISTENTE</p>
-              <h2>Hablemos de tu descanso</h2>
-            </div>
-            <span class="status"><span class="status-dot"></span> Basado en la guía</span>
+        <div class="progress-overview">
+          <div class="stat-card panel"><span class="stat-label">Puntos</span><strong id="points-total">0</strong><span class="stat-note">10 por noche registrada</span></div>
+          <div class="stat-card panel"><span class="stat-label">Racha actual</span><strong><span id="streak-total">0</span><small id="streak-unit"> días</small></strong><span class="stat-note">Noches seguidas registradas</span></div>
+          <div class="stat-card panel"><span class="stat-label">Noches registradas</span><strong id="nights-total">0</strong><span class="stat-note">Tu historial personal</span></div>
+        </div>
+
+        <section class="panel badges-panel" aria-labelledby="badges-title">
+          <div class="section-title">
+            <div><p class="eyebrow">HITOS</p><h3 id="badges-title">Tus insignias</h3></div>
           </div>
-          <div id="chat-container" class="messages" aria-live="polite">
-            <article class="message assistant-message">
-              <span class="avatar" aria-hidden="true">S</span>
-              <div class="message-content">
-                <p>Hola. Puedo ayudarte con recomendaciones sobre duración, hábitos y calidad del sueño. ¿Qué te gustaría saber?</p>
-              </div>
-            </article>
-          </div>
-          <form id="chat-form" class="composer">
-            <label class="sr-only" for="user-input">Tu pregunta</label>
-            <input id="user-input" type="text" maxlength="1000" placeholder="Escribe una pregunta sobre tu descanso..." required>
-            <button id="send-button" class="button button-primary" type="submit">Enviar <span aria-hidden="true">↗</span></button>
-          </form>
+          <p class="muted">Pequeños reconocimientos por mantener el hábito de registrar.</p>
+          <div id="badge-list" class="badge-list"></div>
         </section>
       </section>
     </section>

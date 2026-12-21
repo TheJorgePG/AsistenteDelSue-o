@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:15-alpine
+    image: pgvector/pgvector:pg15
     restart: always
     environment:
       POSTGRES_USER: usuario_sueno
@@ -8,6 +8,7 @@ services:
       POSTGRES_DB: sueno_db
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U usuario_sueno -d sueno_db"]
       interval: 5s
@@ -20,10 +21,16 @@ services:
       - "8000:8000"
     environment:
       - DATABASE_URL=postgresql://usuario_sueno:password_sueno@db:5432/sueno_db
-      - GEMINI_API_KEY
+      - AWS_PROFILE=${AWS_PROFILE:-default}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - BEDROCK_GENERATION_MODEL=${BEDROCK_GENERATION_MODEL:-amazon.nova-micro-v1:0}
+      - BEDROCK_EMBEDDING_MODEL=${BEDROCK_EMBEDDING_MODEL:-amazon.titan-embed-text-v2:0}
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:-local-development-only-secret}
-      - RAG_CONFIDENCE_THRESHOLD=${RAG_CONFIDENCE_THRESHOLD:-0.10}
+      - RAG_BACKEND=${RAG_BACKEND:-pgvector}
+      - RAG_CONFIDENCE_THRESHOLD=${RAG_CONFIDENCE_THRESHOLD:-0.55}
       - RAG_TOP_K=${RAG_TOP_K:-2}
+    volumes:
+      - ${HOME}/.aws:/root/.aws:ro
     depends_on:
       db:
         condition: service_healthy

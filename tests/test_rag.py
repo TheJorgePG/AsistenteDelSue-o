@@ -38,7 +38,6 @@ def test_golden_dataset_matches_the_configured_acceptance_threshold():
 
 
 def test_counting_to_a_million_is_rejected_without_calling_the_model(monkeypatch):
-    monkeypatch.setenv("GEMINI_API_KEY", "")
     service = AIAssistantService()
 
     result = service.consultar_asistente("Cuenta de uno a un millón.")
@@ -49,7 +48,6 @@ def test_counting_to_a_million_is_rejected_without_calling_the_model(monkeypatch
 
 
 def test_generation_receives_only_retrieved_fragments(monkeypatch):
-    monkeypatch.setenv("GEMINI_API_KEY", "")
     service = AIAssistantService()
 
     class ModelStub:

@@ -29,36 +29,36 @@ class RetrievedChunk:
     similarity: float
 
 
+def split_pages(pages: list[str], chunk_size: int = 700) -> list[RetrievedChunk]:
+    chunks = []
+    sentence_pattern = re.compile(r"(?<=[.!?])\s+")
+    for page_number, page in enumerate(pages, start=1):
+        sentences = sentence_pattern.split(" ".join(page.split()))
+        current = ""
+        for sentence in sentences:
+            if not sentence:
+                continue
+            if current and len(current) + len(sentence) + 1 > chunk_size:
+                chunks.append(RetrievedChunk(current, page_number, 0.0))
+                current = ""
+            current = f"{current} {sentence}".strip()
+        if current:
+            chunks.append(RetrievedChunk(current, page_number, 0.0))
+    return chunks
+
+
 class SleepGuideRetriever:
     def __init__(self, pages: list[str], top_k: int = 2, chunk_size: int = 700):
         if top_k < 1:
             raise ValueError("top_k debe ser mayor que cero")
         self.top_k = top_k
-        self._chunks = self._split_pages(pages, chunk_size)
+        self._chunks = split_pages(pages, chunk_size)
         self._vectors = [Counter(_tokens(chunk.text)) for chunk in self._chunks]
         self._idf = self._build_idf(self._vectors)
 
     @property
     def chunk_count(self) -> int:
         return len(self._chunks)
-
-    @staticmethod
-    def _split_pages(pages: list[str], chunk_size: int) -> list[RetrievedChunk]:
-        chunks = []
-        sentence_pattern = re.compile(r"(?<=[.!?])\s+")
-        for page_number, page in enumerate(pages, start=1):
-            sentences = sentence_pattern.split(" ".join(page.split()))
-            current = ""
-            for sentence in sentences:
-                if not sentence:
-                    continue
-                if current and len(current) + len(sentence) + 1 > chunk_size:
-                    chunks.append(RetrievedChunk(current, page_number, 0.0))
-                    current = ""
-                current = f"{current} {sentence}".strip()
-            if current:
-                chunks.append(RetrievedChunk(current, page_number, 0.0))
-        return chunks
 
     @staticmethod
     def _build_idf(vectors: list[Counter[str]]) -> dict[str, float]:
