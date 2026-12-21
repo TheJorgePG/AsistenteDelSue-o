@@ -10,8 +10,6 @@ services:
         fromDatabase:
           name: asistente-sueno-db
           property: connectionString
-      - key: GEMINI_API_KEY
-        sync: false
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: RAG_CONFIDENCE_THRESHOLD
